@@ -3,7 +3,6 @@ import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
-import postcssJitProps from 'postcss-jit-props'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -16,17 +15,4 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
-  css: {
-    postcss: {
-      plugins: [
-        postcssJitProps({
-          files: [
-            'node_modules/open-props/style.css',
-            'node_modules/open-props/colors.css',
-            'node_modules/open-props/normalize.css'
-          ]
-        })
-      ]
-    }
-  }
 })

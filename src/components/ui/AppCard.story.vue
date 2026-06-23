@@ -142,6 +142,7 @@
 </template>
 
 <script lang="ts" setup>
+import { reactive } from 'vue'
 import AppCard from './AppCard.vue'
 import AppButton from './AppButton.vue'
 

@@ -96,6 +96,7 @@
 </template>
 
 <script lang="ts" setup>
+import { reactive } from 'vue'
 import AppButton from './AppButton.vue'
 
 const state = reactive({
