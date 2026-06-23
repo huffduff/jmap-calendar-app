@@ -1,0 +1,154 @@
+/* Import OpenProps */
+@import 'open-props/style';
+@import 'open-props/normalize';
+@import 'open-props/colors';
+
+/* Custom CSS variables for calendar app */
+:root {
+  /* Calendar-specific design tokens */
+  --calendar-bg: var(--surface-1);
+  --calendar-border: var(--border-1);
+  --calendar-text: var(--text-1);
+  --calendar-event-bg: var(--brand-1);
+  --calendar-event-text: var(--surface-1);
+  
+  /* Component spacing using OpenProps */
+  --component-padding: var(--size-3);
+  --component-margin: var(--size-2);
+  --component-radius: var(--radius-2);
+}
+
+/* PrimeVue + OpenProps integration */
+:root {
+  --p-primary-color: var(--brand);
+  --p-surface-0: var(--surface-1);
+  --p-surface-50: var(--surface-2);
+  --p-surface-100: var(--surface-3);
+  --p-text-color: var(--text-1);
+  --p-text-muted-color: var(--text-2);
+}
+
+/* Ensure PrimeVue components respect OpenProps spacing */
+.p-component {
+  font-family: var(--font-family);
+}
+
+.p-button {
+  border-radius: var(--component-radius);
+  padding: var(--size-2) var(--size-3);
+}
+
+.p-inputtext {
+  border-radius: var(--component-radius);
+  padding: var(--size-2);
+}
+
+/* Dark mode adjustments */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --calendar-bg: var(--surface-1);
+    --calendar-border: var(--border-1);
+    --calendar-text: var(--text-1);
+  }
+}
+
+/* Base layout utilities using OpenProps */
+.container {
+  max-width: var(--size-content-3);
+  margin: 0 auto;
+  padding: var(--component-padding);
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.gap {
+  gap: var(--component-margin);
+}
+
+/* Custom button styles using OpenProps */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--size-2) var(--size-3);
+  border-radius: var(--component-radius);
+  border: 1px solid var(--border-1);
+  background-color: var(--surface-2);
+  color: var(--text-1);
+  font-family: inherit;
+  font-size: var(--font-size-1);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.button:hover {
+  background-color: var(--surface-3);
+  transform: translateY(-1px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.button--primary {
+  background-color: var(--brand-1);
+  color: var(--surface-1);
+  border-color: var(--brand-1);
+}
+
+.button--primary:hover {
+  background-color: var(--brand-2);
+}
+
+/* Card component using OpenProps */
+.card {
+  background-color: var(--surface-2);
+  border: 1px solid var(--border-1);
+  border-radius: var(--component-radius);
+  padding: var(--component-padding);
+  box-shadow: var(--shadow-2);
+}
+
+/* Form elements using OpenProps */
+.input {
+  padding: var(--size-2);
+  border: 1px solid var(--border-1);
+  border-radius: var(--component-radius);
+  background-color: var(--surface-1);
+  color: var(--text-1);
+  font-family: inherit;
+  font-size: var(--font-size-1);
+  width: 100%;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--brand-1);
+  box-shadow: 0 0 0 2px var(--brand-1-transparent);
+}
+
+/* Responsive design using OpenProps media queries */
+@media (max-width: 768px) {
+  .container {
+    padding: var(--size-2);
+  }
+  
+  .button {
+    padding: var(--size-1) var(--size-2);
+    font-size: var(--font-size-0);
+  }
+}
